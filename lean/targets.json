@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-033456-1E3D-LiuQuantumJensenShannonUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the inequality\n$$\n\\operatorname{QJS}_2(\\rho_0,\\rho_1)\\le \\operatorname{QTD}(\\rho_0,\\rho_1)\n$$\nhold for every pair of density matrices $\\rho_0,\\rho_1$ on a common finite-dimensional complex Hilbert space? Here\n$$\n\\operatorname{QJS}_2(\\rho_0,\\rho_1)\n= S_2\\!\\left(\\frac{\\rho_0+\\rho_1}{2}\\right)\n-\\frac{S_2(\\rho_0)+S_2(\\rho_1)}{2},\n\\qquad S_2(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$\nWith $\\Delta=\\rho_0-\\rho_1$ and $B=(\\rho_0+\\rho_1)^{-1/2}$, the quantum triangular discrimination in Definition 3.1 is\n$$\n\\operatorname{QTD}(\\rho_0,\\rho_1)=\\tfrac12\\operatorname{Tr}(\\Delta B\\Delta B).\n$$\nOrthogonal supports give equality at one.",
+          "title": "Liu’s upper bound for base-2 quantum Jensen–Shannon divergence by quantum triangular discrimination",
+          "value": "The bound compares two divergences for arbitrary quantum states at the sharp coefficient one in bits. Orthogonal supports attain that coefficient, which would improve the universal coefficient 1/ln 2 obtained from Liu’s natural-log upper bound."
+        },
+        "zh": {
+          "statement": "对同一个有限维复希尔伯特空间上的任意两个密度矩阵 $\\rho_0,\\rho_1$，是否总有\n$$\n\\operatorname{QJS}_2(\\rho_0,\\rho_1)\\le \\operatorname{QTD}(\\rho_0,\\rho_1)\n$$\n这里\n$$\n\\operatorname{QJS}_2(\\rho_0,\\rho_1)\n= S_2\\!\\left(\\frac{\\rho_0+\\rho_1}{2}\\right)\n-\\frac{S_2(\\rho_0)+S_2(\\rho_1)}{2},\n\\qquad S_2(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho)\n$$\n记 $\\Delta=\\rho_0-\\rho_1$、$B=(\\rho_0+\\rho_1)^{-1/2}$。定义 3.1 的量子三角判别为\n$$\n\\operatorname{QTD}(\\rho_0,\\rho_1)=\\tfrac12\\operatorname{Tr}(\\Delta B\\Delta B)\n$$\n当两态的支撑正交时，两侧都等于 1。",
+          "title": "刘氏猜想中以量子三角判别为上界的二进制量子詹森－香农散度",
+          "value": "这个上界对任意量子态比较两种散度，把以比特计量时的普适系数从论文自然对数上界换算出的 1/ln 2 收紧到 1。支撑正交的态对达到该系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yupan Liu"
+        ],
+        "locator": "§1.3, “Improved inequalities on the quantum triangular discrimination,” p. 7 (PDF p. 9), upper inequality",
+        "path": "README.md",
+        "prior_credit": "Yupan Liu proposed this upper inequality in §1.3 and repeated it in Remark 4.6, footnote 27. Definition 2.10 uses natural logarithms for unsubscripted QJS. Theorem 3.4 and Lemma 3.14 establish QJS ≤ QTD in that normalization, equivalent to QJS₂ ≤ QTD/ln 2. Footnote 27 retains the subscript 2 when paraphrasing the theorem.",
+        "revision": "348432c100699f7d159a7fa6bed2a58213e7d258",
+        "sha256": "6ad64f06bc53700107c70115d17bbec731ab8d3c82a64fafcd9581aa480a0bf3"
+      },
+      "state": "preparing",
+      "target_digest": "0445df8f953cdfdff1ffbbfd2246075e402e4cd2c347c212f21d05bb130f5a85"
+    }
+  }
 }
