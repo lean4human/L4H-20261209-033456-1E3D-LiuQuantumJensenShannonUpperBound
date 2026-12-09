@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trace on Fin 0 is zero, so this dimension supplies no states. Rank-deficient states are included.",
+      "clause": "common-finite-dimensional-density-matrices",
+      "conclusion": "The upper inequality applies to every pair satisfying those two state predicates.",
+      "definitions": "Density matrices are precisely the positive semidefinite complex matrices of trace one, in any common orthonormal basis.",
+      "dependencies": "Matrix.PosSemidef and Matrix.trace from the pinned Mathlib.",
+      "hypotheses": "Both matrices must be density matrices. They need not commute or have full rank.",
+      "nonvacuity": "The identity matrix in dimension one has trace one and is positive semidefinite.",
+      "quantifiers": "The target ranges over every finite dimension n and every pair of matrices on the same Fin n.",
+      "scope_and_credit": "The domain is the quantum state domain in Liu’s §2 and in the proposal in §1.3 of arXiv:2303.01952v5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero. Identical states give an entropy gap of zero.",
+      "clause": "base-two-entropy-gap",
+      "conclusion": "The left side is the equal-weight quantum Jensen–Shannon divergence in bits.",
+      "definitions": "The functional calculus applies x log₂ x to the eigenvalues, and minus its real trace is S₂. The gap subtracts the average of the two entropies from the entropy of the averaged state.",
+      "dependencies": "Matrix.IsHermitian.cfc_eq yields spectral evaluation. Real.logb 2 gives the base-2 logarithm.",
+      "hypotheses": "The inputs and their average are Hermitian positive semidefinite. The average again has trace one.",
+      "nonvacuity": "Two orthogonal pure states in dimension two give an average with eigenvalues 1/2 and 1/2, so QJS₂ is one.",
+      "quantifiers": "The same entropy convention applies to both states and their average.",
+      "scope_and_credit": "Liu’s Definition 2.10 and the text immediately preceding it distinguish QJS₂ from natural-log QJS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative power is zero on zero eigenvalues. The kernel of the sum is in both state kernels, so the ambient trace equals the trace on the support.",
+      "clause": "unmeasured-quantum-triangular-discrimination",
+      "conclusion": "The right side is exactly the unmeasured divergence of Definition 3.1.",
+      "definitions": "The target applies x raised to −1/2 to the spectrum of the sum, then uses the trace of ΔBΔB with prefactor one half. Hermiticity and cyclicity imply that this trace is real.",
+      "dependencies": "Matrix.IsHermitian.cfc_eq, Real.zero_rpow, and ordinary complex matrix multiplication and trace.",
+      "hypotheses": "The sum is positive semidefinite, so its eigenvalues are nonnegative.",
+      "nonvacuity": "For the two orthogonal coordinate projectors in dimension two, B is the identity and the trace of Δ² is two.",
+      "quantifiers": "The sum and difference in QTD are taken for the same two states.",
+      "scope_and_credit": "Liu’s Definition 3.1, printed pp. 13–14 of v5, including the convention on the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "States with orthogonal supports achieve equality at one. Identical states give equality at zero.",
+      "clause": "coefficient-one-upper-inequality",
+      "conclusion": "The inequality is QJS₂ ≤ QTD, with coefficient one.",
+      "definitions": "The two quantities are the base-2 entropy gap and unmeasured QTD checked above.",
+      "dependencies": "The three definitions in the frozen target and pinned Mathlib suffice to elaborate the proposition.",
+      "hypotheses": "The state predicates are the sole hypotheses.",
+      "nonvacuity": "Orthogonal pure states give a positive instance that forces the coefficient to be at least one.",
+      "quantifiers": "The comparison is universal in the dimension and both states.",
+      "scope_and_credit": "Yupan Liu posed the inequality in arXiv v1 (2023), §1.3. This target cites §1.3 of v5 (2025), also expressed as QJS ≤ (ln 2) QTD in his thesis, Open Problem 8.15. The squared lower bound and the square-root triangle inequality are separate propositions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "401eaaef226dd4d28b8482d1e1bbbfb907d48d0b957fa7a0f0329de55b61f6f9",
+  "repository": "lean4human/L4H-20261209-033456-1E3D-LiuQuantumJensenShannonUpperBound",
+  "reviewer_operation": "site-review-vNmoSBdGqbGw_tjxuPKv2Z0jAkv_kXXGVGPH-gmeNHU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the entire proposed upper comparison in §1.3 of v5. They recover the two state hypotheses, the entropy normalization, the unmeasured trace formula with its support convention, and the universal inequality with coefficient one. The exact Lean file matches the immutable manuscript coordinates and the submitted input. The paper states this as a numerical conjecture, and its natural-log upper bound in Theorem 3.4 supplies the weaker coefficient 1/ln 2 after conversion.",
+  "source_digest": "6ad64f06bc53700107c70115d17bbec731ab8d3c82a64fafcd9581aa480a0bf3",
+  "target_id": "proposition"
+}
