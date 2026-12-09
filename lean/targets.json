@@ -24,6 +24,30 @@
           "value": "这个上界对任意量子态比较两种散度，把以比特计量时的普适系数从论文自然对数上界换算出的 1/ln 2 收紧到 1。支撑正交的态对达到该系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The support convention covers singular sums, and entropy assigns zero to a zero eigenvalue. Dimension zero has no trace-one matrices. Orthogonal supports give equality at one.",
+        "correspondence": {
+          "conclusion": "QJS₂ is at most QTD with coefficient one.",
+          "correspondence": "Orthonormal coordinates identify the Hilbert space with ℂⁿ. The Lean matrix operations implement the two spectral definitions and their comparison. Both language statements preserve the quantifiers, direction, prefactor and kernel convention.",
+          "definitions": "Definition 2.10 with base-2 logarithms and Definition 3.1 with the inverse square root restricted to the support.",
+          "hypotheses": "Two density matrices on the same finite-dimensional complex Hilbert space, with no commutativity or invertibility requirement.",
+          "reviewer": "site-review-vNmoSBdGqbGw_tjxuPKv2Z0jAkv_kXXGVGPH-gmeNHU",
+          "scope": "One of the two proposed inequalities. The other inequality and the triangle inequality are separate items in the same batch.",
+          "source_statement": "The right-hand inequality of the numerical proposal in §1.3, printed p. 7 (PDF p. 9), arXiv:2303.01952v5. It is repeated in footnote 27 and in journal §1.3, p. 13."
+        },
+        "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborate the frozen target. The matrix continuous functional calculus is spectral evaluation for Hermitian inputs, including functions that are only continuous on the finite spectrum.",
+        "domains": "Positive semidefinite complex matrices of a common finite dimension with trace one.",
+        "evidence": {
+          "audit_sha256": "97a5617648900791ca68ec490fa49f544cac35074ae2185e6b3300c7527482d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "401eaaef226dd4d28b8482d1e1bbbfb907d48d0b957fa7a0f0329de55b61f6f9"
+        },
+        "nonvacuity": "The dimension-one identity is a state and the two dimension-two coordinate projectors provide a nonzero equality pair.",
+        "preparer": "site-publication-348432c100699f7d159a7fa6bed2a58213e7d258",
+        "reviewer": "site-review-vNmoSBdGqbGw_tjxuPKv2Z0jAkv_kXXGVGPH-gmeNHU",
+        "source_sha256": "6ad64f06bc53700107c70115d17bbec731ab8d3c82a64fafcd9581aa480a0bf3",
+        "target_digest": "0445df8f953cdfdff1ffbbfd2246075e402e4cd2c347c212f21d05bb130f5a85"
+      },
       "source": {
         "authors": [
           "Yupan Liu"
@@ -34,7 +58,7 @@
         "revision": "348432c100699f7d159a7fa6bed2a58213e7d258",
         "sha256": "6ad64f06bc53700107c70115d17bbec731ab8d3c82a64fafcd9581aa480a0bf3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0445df8f953cdfdff1ffbbfd2246075e402e4cd2c347c212f21d05bb130f5a85"
     }
   }
